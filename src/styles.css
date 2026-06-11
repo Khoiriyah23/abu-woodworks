@@ -1,0 +1,131 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-amber: var(--amber);
+  --color-amber-foreground: var(--amber-foreground);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-warm: 0 20px 50px -20px oklch(0.25 0.08 50 / 0.45);
+  --shadow-card: 0 4px 18px -8px oklch(0.2 0.05 40 / 0.25);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette (cream-first light surface) */
+  --background: oklch(0.96 0.025 80);          /* #F5ECD7 cream */
+  --foreground: oklch(0.22 0.05 45);           /* #3B1F0A deep brown */
+  --card: oklch(0.985 0.012 85);
+  --card-foreground: oklch(0.22 0.05 45);
+  --popover: oklch(0.985 0.012 85);
+  --popover-foreground: oklch(0.22 0.05 45);
+
+  --primary: oklch(0.22 0.05 45);              /* deep brown */
+  --primary-foreground: oklch(0.96 0.025 80);
+  --secondary: oklch(0.92 0.04 75);
+  --secondary-foreground: oklch(0.22 0.05 45);
+  --muted: oklch(0.92 0.025 80);
+  --muted-foreground: oklch(0.42 0.04 50);
+  --accent: oklch(0.68 0.15 55);               /* warm amber #C47C2B */
+  --accent-foreground: oklch(0.16 0.02 40);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 80);
+  --border: oklch(0.86 0.04 75);
+  --input: oklch(0.88 0.03 75);
+  --ring: oklch(0.68 0.15 55);
+
+  --amber: oklch(0.68 0.15 55);
+  --amber-foreground: oklch(0.16 0.02 40);
+  --cream: oklch(0.96 0.025 80);
+  --charcoal: oklch(0.18 0.01 40);
+
+  --chart-1: oklch(0.68 0.15 55);
+  --chart-2: oklch(0.22 0.05 45);
+  --chart-3: oklch(0.55 0.12 60);
+  --chart-4: oklch(0.42 0.08 50);
+  --chart-5: oklch(0.78 0.1 70);
+
+  --sidebar: oklch(0.96 0.025 80);
+  --sidebar-foreground: oklch(0.22 0.05 45);
+  --sidebar-primary: oklch(0.22 0.05 45);
+  --sidebar-primary-foreground: oklch(0.96 0.025 80);
+  --sidebar-accent: oklch(0.92 0.04 75);
+  --sidebar-accent-foreground: oklch(0.22 0.05 45);
+  --sidebar-border: oklch(0.86 0.04 75);
+  --sidebar-ring: oklch(0.68 0.15 55);
+}
+
+.dark {
+  --background: oklch(0.18 0.01 40);
+  --foreground: oklch(0.96 0.025 80);
+  --card: oklch(0.22 0.02 40);
+  --card-foreground: oklch(0.96 0.025 80);
+  --popover: oklch(0.22 0.02 40);
+  --popover-foreground: oklch(0.96 0.025 80);
+  --primary: oklch(0.68 0.15 55);
+  --primary-foreground: oklch(0.16 0.02 40);
+  --secondary: oklch(0.28 0.03 45);
+  --secondary-foreground: oklch(0.96 0.025 80);
+  --muted: oklch(0.28 0.03 45);
+  --muted-foreground: oklch(0.75 0.03 70);
+  --accent: oklch(0.68 0.15 55);
+  --accent-foreground: oklch(0.16 0.02 40);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 80);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.68 0.15 55);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+@utility wood-grain {
+  background-image:
+    repeating-linear-gradient(90deg,
+      oklch(0.22 0.05 45 / 0.04) 0 2px,
+      transparent 2px 6px),
+    linear-gradient(180deg, var(--cream), oklch(0.93 0.03 75));
+}
